@@ -80,10 +80,37 @@ client.get_balance("BTC")
 ```
 # Market Information
 ## get_ticker()
-The `get_ticker()` method retrieves price metadata of a specific ticker specified as an input parameter. 
+The `get_ticker()` method retrieves current price metadata of a specific ticker specified as an input parameter. 
 
 ### Parameters
 |Parameter    |Data Type  |Required/Optional|Notes                               |
 |-------------|-----------|-----------------|------------------------------------|
 |Ticker Symbol|String     |Required         |A string literal with the market name followed by the currency name, separated by a hyphen. (ie. "BTC-LTC", "BTC-ETH", "USDT-BTC", ...)     |
+
+### Usage
+```python
+client.get_ticker([ticker-symbol])
+```
+
+For example, you can retrieve the current price metadata of Bitcoin (BTC) with respect to US Dollar Tether (USDT) as follows:
+
+```python
+client.get_ticker("USDT-BTC")
+```
 ## get_current_price()
+The `get_ticker()` method retrieves current price of a specific ticker, represented as a float data type. 
+### Parameters
+|Parameter    |Data Type  |Required/Optional|Notes                               |
+|-------------|-----------|-----------------|------------------------------------|
+|Ticker Symbol|String     |Required         |A string literal with the market name followed by the currency name, separated by a hyphen. (ie. "BTC-LTC", "BTC-ETH", "USDT-BTC", ...)     |
+
+### Usage
+```python
+client.get_current_price([ticker-symbol])
+```
+
+For example, you can retrieve the current price metadata of Bitcoin (BTC) with respect to US Dollar Tether (USDT) as follows:
+
+```python
+client.get_current_price("USDT-BTC")
+```
