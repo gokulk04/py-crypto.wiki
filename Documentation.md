@@ -188,23 +188,84 @@ The `cancel_order()` method is used to cancel an open order given its unique ord
 |Parameter    |Data Type  |Required/Optional|Notes                               |
 |-------------|-----------|-----------------|------------------------------------|
 |Order ID     |String     |Required         |A unique string given as a response from executing a trade order.  |
-|Ticker       |String     |Optional         |A string literal with the market name followed by the currency name, separated by a hyphen. Only required for certain exchanges. (ie. "BTC-LTC", "BTC-ETH", "USDT-BTC", etc ...)|
+|Ticker Symbol|String     |Optional         |A string literal with the market name followed by the currency name, separated by a hyphen. Only required for certain exchanges. (ie. "BTC-LTC", "BTC-ETH", "USDT-BTC", etc ...)|
 
 ### Usage
 ```python
 client.cancel_order([order-id], [ticker])
 ```
 
-For example, you can place a market order to buy 10 units of Litecoin (LTC) against US Dollar Tether (USDT) only when the price reaches or goes below $68.00, as shown below:
+For example, the following code can be used to cancel an order with an order id of 1. 
 
 ```python
 order_id = 1
 
 client.cancel_order(1)
 ```
-
-
 # Order Information
+The **py-crypto** library enables users to retrieve metadata about order that were executed in the past through the following methods.
+
 ## get_order_history()
+The `get_order_history()` method returns a list of all orders executed by an account. The method takes an optional ticker symbol as an input parameter should the user only want to return all orders executed for a specific market. 
+
+### Parameters
+
+|Parameter    |Data Type  |Required/Optional|Notes                               |
+|-------------|-----------|-----------------|------------------------------------|
+|Ticker Symbol|String     |Optional         |A string literal with the market name followed by the currency name, separated by a hyphen. (ie. "BTC-LTC", "BTC-ETH", "USDT-BTC", etc ...)|
+
+### Usage
+```python
+client.get_order_history([ticker])
+```
+
+For example, the following code can be used to retrieve a list of all orders executed within the "BTC-ETH" market: 
+
+```python
+ticker_symbol = "BTC-ETH"
+
+client.get_order_history(ticker_symbol)
+```
+
 ## get_open_orders()
+The `get_open_orders()` method returns a list of all orders that are still open and un-filled. The method takes an optional ticker symbol as an input parameter should the user only want to return all open orders for a specific market. 
+
+### Parameters
+
+|Parameter    |Data Type  |Required/Optional|Notes                               |
+|-------------|-----------|-----------------|------------------------------------|
+|Ticker Symbol|String     |Optional         |A string literal with the market name followed by the currency name, separated by a hyphen. (ie. "BTC-LTC", "BTC-ETH", "USDT-BTC", etc ...)|
+
+### Usage
+```python
+client.get_open_orders([ticker])
+```
+
+For example, the following code can be used to retrieve a list of all open orders within the "BTC-ETH" market: 
+
+```python
+ticker_symbol = "BTC-ETH"
+
+client.get_open_orders(ticker_symbol)
+```
 ## get_order_status()
+The `get_order_status()` method returns metadata regarding the status of an order given its unique order id. 
+### Parameters
+
+|Parameter    |Data Type  |Required/Optional|Notes                               |
+|-------------|-----------|-----------------|------------------------------------|
+|Order ID     |String     |Required         |A unique string given as a response from executing a trade order.  |
+|Ticker Symbol|String     |Optional         |A string literal with the market name followed by the currency name, separated by a hyphen. Only required for certain exchanges. (ie. "BTC-LTC", "BTC-ETH", "USDT-BTC", etc ...)|
+
+### Usage
+```python
+client.get_order_status([order-id], [ticker-symbol])
+```
+
+For example, the following code can be used to retrieve a the status of a specific order: 
+
+```python
+order_id = 1
+
+client.get_order_status(order_id)
+```
