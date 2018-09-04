@@ -44,7 +44,7 @@ This section will cover connecting to a cryptocurrency exchange. This is done by
 |API Key      |String     |Required         |                                    |
 |API Secret   |String     |Required         |                                    |
 
-## Usage
+### Usage
 
 ```python
 client = pyc.Client([exchange-name], [your-api-key], [your-api-secret])
