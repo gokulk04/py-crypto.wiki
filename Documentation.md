@@ -7,6 +7,7 @@ Here, you can find further documentation of the py-crypto library to better unde
 * [Getting Started](#getting-started)
 * [Connecting to an Exchange](#connecting-to-an-exchange)
 * [Account Information](#account-information)
+* [Market Information](#market-information)
 
 # Installation
 This part of the documentation covers the installation of **py-crypto**, which can be done using [pip](https://pip.pypa.io/en/stable/installing/#upgrading-pip), as follows:
@@ -77,3 +78,12 @@ For example, you can retrieve your Bitcoin (BTC) balance as follows:
 ```python
 client.get_balance("BTC")
 ```
+# Market Information
+## get_ticker()
+The `get_ticker()` method retrieves price metadata of a specific ticker specified as an input parameter. 
+
+### Parameters
+|Parameter    |Data Type  |Required/Optional|Notes                               |
+|-------------|-----------|-----------------|------------------------------------|
+|Ticker Symbol|String     |Required         |A string literal with the market name followed by the currency name, separated by a hyphen. (ie. "BTC-LTC", "BTC-ETH", "USDT-BTC", ...)     |
+## get_current_price()
