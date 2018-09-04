@@ -5,7 +5,7 @@ Here, you can find further documentation of the py-crypto library to better unde
 # Table of Contents
 * [Installation](#installation)
 * [Getting Started](#getting-started)
-* [Connecting to an Exchange](#connecting-to-an-exchange)
+* [Account Information](#account-information)
 
 # Installation
 This part of the documentation covers the installation of **py-crypto**, which can be done using [pip](https://pip.pypa.io/en/stable/installing/#upgrading-pip), as follows:
@@ -21,13 +21,16 @@ import pycrypto.client as pyc
 ```
 
 # Connecting to an Exchange 
-This section will cover connecting to a cryptocurrency exchange. This is done by using the `Client` object. The `Client` object takes the following parameters:
+This section will cover connecting to a cryptocurrency exchange. This is done by using the `Client` object. 
 
-|Parameter    |Data Type  |Notes
-|-------------|-----------|----
-|Exchange Name|String     |Exchange names are available as constants.|
-|API Key      |String     |
-|API Secret   |String     |
+## Parameters
+|Parameter    |Data Type  |Required/Optional|Notes                               |
+|-------------|-----------|-----------------|------------------------------------|
+|Exchange Name|String     |Required         |Exchange names listed as Constants  |
+|API Key      |String     |Required         |                                    |
+|API Secret   |String     |Required         |                                    |
+
+## Usage
 
 ```python
 client = pyc.Client([exchange-name], [your-api-key], [your-api-secret])
@@ -39,10 +42,37 @@ For example, you can connect to your Binance account as follows:
 BINANCE_API_KEY = "MY_BINANCE_API_KEY"
 BINANCE_API_SECRET = "MY_BINANCE_API_SECRET"
 
-binance = pyc.Client(pyc.Exchange.BINANCE, BINANCE_API_KEY, BINANCE_API_SECRET)
+binance_client = pyc.Client(pyc.Exchange.BINANCE, BINANCE_API_KEY, BINANCE_API_SECRET)
 ```
 You are now connected to an exchange and are ready to interact with it. 
 
 # Account Information
+The **py-crypto** offers several methods to retrieve metadata about your account, all of which can be accessed through your `Client` object. 
 
+## get_all_balances()
+The **get_all_balances()** method retrieves your account balance, in terms of quantity and equivalent dollar value, of each currency offered by the exchange. The method takes **no parameters** and can be used as follows:
 
+### Usage
+```python
+client.get_all_balances()
+```
+## get_balance()
+The **get_balance()** method retrieves the asset balance, in terms of quantity and and equivalent dollar value, of the currency specified by the user as an input parameter.
+
+### Parameters
+
+|Parameter    |Data Type  |Required/Optional|Notes                               |
+|-------------|-----------|-----------------|------------------------------------|
+|Currency     |String     |Required         |ie. "BTC", "ETH", "LTC", ...        |
+
+## Usage
+
+```python
+client.get_balance([currency])
+```
+
+For example, you can retrieve your Bitcoin (BTC) balance as follows:
+
+```python
+client.get_balance("BTC")
+```
