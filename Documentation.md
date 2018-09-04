@@ -5,6 +5,7 @@ Here, you can find further documentation of the py-crypto library to better unde
 # Table of Contents
 * [Installation](#installation)
 * [Getting Started](#getting-started)
+* [Connecting to an Exchange](#connecting-to-an-exchange)
 * [Account Information](#account-information)
 
 # Installation
