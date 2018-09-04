@@ -13,6 +13,9 @@ Here, you can find further documentation of the py-crypto library to better unde
    * [get_ticker()](#get_ticker)
    * [get_current_price()](#get_current_price)
 * [Trade Execution](#trade-execution)
+   * [create_market_order()](#create_market_order)
+   * [create_limit_order()](#create_limit_order)
+   * [cancel_order()](#cancel_order)
 
 # Installation
 This part of the documentation covers the installation of **py-crypto**, which can be done using [pip](https://pip.pypa.io/en/stable/installing/#upgrading-pip), as follows:
@@ -120,9 +123,9 @@ For example, you can retrieve the current price metadata of Bitcoin (BTC) with r
 client.get_current_price("USDT-BTC")
 ```
 # Trade Execution
-## create_market_order()
-## create_limit_order()
-## cancel_order()
+## [create_market_order()](#create_market_order)
+## [create_limit_order()](#create_limit_order)
+## [cancel_order()](#cancel_order)
 
 # Order Information
 ## get_order_history()
