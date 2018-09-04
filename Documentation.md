@@ -23,11 +23,11 @@ import pycrypto.client as pyc
 # Connecting to an Exchange 
 This section will cover connecting to a cryptocurrency exchange. This is done by using the `Client` object. The `Client` object takes the following parameters:
 
-|Parameter    |Type  |Notes
-|-------------|------|----
-|Exchange Name|String|Exchange names are available as constants.|
-|API Key      |String|
-|API Secret   |String|
+|Parameter    |Data Type  |Notes
+|-------------|-----------|----
+|Exchange Name|String     |Exchange names are available as constants.|
+|API Key      |String     |
+|API Secret   |String     |
 
 ```python
 client = pyc.Client([exchange-name], [your-api-key], [your-api-secret])
