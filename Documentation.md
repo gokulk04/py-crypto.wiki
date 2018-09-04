@@ -77,7 +77,7 @@ The **get_balance()** method retrieves the asset balance, in terms of quantity a
 
 |Parameter    |Data Type  |Required/Optional|Notes                               |
 |-------------|-----------|-----------------|------------------------------------|
-|Currency     |String     |Required         |ie. "BTC", "ETH", "LTC", etc ...        |
+|Currency     |String     |Required         |ie. "BTC", "ETH", "LTC", etc ...    |
 
 ## Usage
 
@@ -181,6 +181,28 @@ client.create_market_order(ticker, action, quantity, price)
 ```
 
 ## cancel_order()
+The `cancel_order()` method is used to cancel an open order given its unique order id as an input parameter. The order id can be retrieved from the response given from executing either the `create_market_order()` or `create_limit_order()` methods.
+
+### Parameters
+
+|Parameter    |Data Type  |Required/Optional|Notes                               |
+|-------------|-----------|-----------------|------------------------------------|
+|Order ID     |String     |Required         |A unique string given as a response from executing a trade order.  |
+|Ticker       |String     |Optional         |A string literal with the market name followed by the currency name, separated by a hyphen. Only required for certain exchanges. (ie. "BTC-LTC", "BTC-ETH", "USDT-BTC", etc ...)|
+
+### Usage
+```python
+client.cancel_order([order-id], [ticker])
+```
+
+For example, you can place a market order to buy 10 units of Litecoin (LTC) against US Dollar Tether (USDT) only when the price reaches or goes below $68.00, as shown below:
+
+```python
+order_id = 1
+
+client.cancel_order(1)
+```
+
 
 # Order Information
 ## get_order_history()
