@@ -40,7 +40,7 @@ This section will cover connecting to a cryptocurrency exchange. This is done by
 ## Parameters
 |Parameter    |Data Type  |Required/Optional|Notes                               |
 |-------------|-----------|-----------------|------------------------------------|
-|Exchange Name|String     |Required         |Exchange names listed as Constants  |
+|Exchange Name|String     |Required         |Used to specify which exchange to connect to. Exchange names listed as Constants. (ie. pyc.Exchange.BINANCE, pyc.Exchange.BITTREX, ... ) |
 |API Key      |String     |Required         |                                    |
 |API Secret   |String     |Required         |                                    |
 
@@ -61,7 +61,7 @@ binance_client = pyc.Client(pyc.Exchange.BINANCE, BINANCE_API_KEY, BINANCE_API_S
 You are now connected to an exchange and are ready to interact with it. 
 
 # Account Information
-The **py-crypto** offers several methods to retrieve metadata about your account, all of which can be accessed through your `Client` object. 
+The **py-crypto** library offers several methods to retrieve metadata about your account, all of which can be accessed through your `Client` object. 
 
 ## get_all_balances()
 The **get_all_balances()** method retrieves your account balance, in terms of quantity and equivalent dollar value, of each currency offered by the exchange. The method takes **no parameters** and can be used as follows:
@@ -77,7 +77,7 @@ The **get_balance()** method retrieves the asset balance, in terms of quantity a
 
 |Parameter    |Data Type  |Required/Optional|Notes                               |
 |-------------|-----------|-----------------|------------------------------------|
-|Currency     |String     |Required         |ie. "BTC", "ETH", "LTC", ...        |
+|Currency     |String     |Required         |ie. "BTC", "ETH", "LTC", etc ...        |
 
 ## Usage
 
@@ -97,7 +97,7 @@ The `get_ticker()` method retrieves current price metadata of a specific ticker 
 ### Parameters
 |Parameter    |Data Type  |Required/Optional|Notes                               |
 |-------------|-----------|-----------------|------------------------------------|
-|Ticker Symbol|String     |Required         |A string literal with the market name followed by the currency name, separated by a hyphen. (ie. "BTC-LTC", "BTC-ETH", "USDT-BTC", ...)     |
+|Ticker Symbol|String     |Required         |A string literal with the market name followed by the currency name, separated by a hyphen. (ie. "BTC-LTC", "BTC-ETH", "USDT-BTC", etc ...)     |
 
 ### Usage
 ```python
@@ -114,7 +114,7 @@ The `get_ticker()` method retrieves current price of a specific ticker, represen
 ### Parameters
 |Parameter    |Data Type  |Required/Optional|Notes                               |
 |-------------|-----------|-----------------|------------------------------------|
-|Ticker Symbol|String     |Required         |A string literal with the market name followed by the currency name, separated by a hyphen. (ie. "BTC-LTC", "BTC-ETH", "USDT-BTC", ...)     |
+|Ticker Symbol|String     |Required         |A string literal with the market name followed by the currency name, separated by a hyphen. (ie. "BTC-LTC", "BTC-ETH", "USDT-BTC", etc ...)     |
 
 ### Usage
 ```python
@@ -127,8 +127,59 @@ For example, you can retrieve the current price metadata of Bitcoin (BTC) with r
 client.get_current_price("USDT-BTC")
 ```
 # Trade Execution
+The **py-crypto** library enables users to execute trades through connected exchanges. Users are able to create and cancel market and limit orders on all available tickers.
+
 ## create_market_order()
+The `create_market_order()` method is used to buy or sell a security at the best-available price in the current market. For more information on how market orders work, visit this [article](https://www.investopedia.com/terms/m/marketorder.asp#ixzz5Q99rynKY).
+### Parameters
+|Parameter    |Data Type  |Required/Optional|Notes                               |
+|-------------|-----------|-----------------|------------------------------------|
+|Ticker Symbol|String     |Required         |A string literal with the market name followed by the currency name, separated by a hyphen. (ie. "BTC-LTC", "BTC-ETH", "USDT-BTC", etc ...)               |
+|Action       |String     |Required         |Used to specify whether to buy or sell a security. Action types listed as Constants. (ie. pyc.Trade.ORDER_ACTION_SELL, pyc.Trade.ORDER_ACTION_BUY) |
+|Quantity     |Float      |Required         |Float value specifying number of units to be bought or sold. (ie. 1.0, 2.5, 3.14, etc...)                                    |
+
+### Usage
+```python
+client.create_market_order([ticker-symbol], [action], [quantity])
+```
+
+For example, you can place a market order to buy 5 units of Bitcoin (BTC) against US Dollar Tether (USDT) as shown below:
+
+```python
+ticker = "USDT-BTC"
+action = pyc.Trade.ORDER_ACTION_BUY
+quantity = 15.0 
+
+client.create_market_order(ticker, action, quantity)
+```
+
 ## create_limit_order()
+The `create_limit_order()` method is used to buy or sell a security at a specified limit price or better. For more information on how limit orders work, visit this [article](https://www.investopedia.com/terms/l/limitorder.asp).
+
+### Parameters
+|Parameter    |Data Type  |Required/Optional|Notes                               |
+|-------------|-----------|-----------------|------------------------------------|
+|Ticker Symbol|String     |Required         |A string literal with the market name followed by the currency name, separated by a hyphen. (ie. "BTC-LTC", "BTC-ETH", "USDT-BTC", etc ...)               |
+|Action       |String     |Required         |Used to specify whether to buy or sell a security. Action types listed as Constants. (ie. pyc.Trade.ORDER_ACTION_SELL, pyc.Trade.ORDER_ACTION_BUY) |
+|Quantity     |Float      |Required         |Float value specifying number of units to be bought or sold. (ie. 1.0, 2.5, 3.14, etc...)                                    |
+|Price        |Float      |Required         |Float value specifying limit price at which to execute order. (ie. 50.0, 1234.5, 99999.9, etc...)
+
+### Usage
+```python
+client.create_limit_order([ticker-symbol], [action], [quantity], [price])
+```
+
+For example, you can place a market order to buy 10 units of Litecoin (LTC) against US Dollar Tether (USDT) only when the price reaches or goes below $68.00, as shown below:
+
+```python
+ticker = "USDT-LTC"
+action = pyc.Trade.ORDER_ACTION_BUY
+quantity = 10.0 
+price = 68.00
+
+client.create_market_order(ticker, action, quantity, price)
+```
+
 ## cancel_order()
 
 # Order Information
