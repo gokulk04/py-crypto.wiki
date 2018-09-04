@@ -16,6 +16,10 @@ Here, you can find further documentation of the py-crypto library to better unde
    * [create_market_order()](#create_market_order)
    * [create_limit_order()](#create_limit_order)
    * [cancel_order()](#cancel_order)
+* [Order Information](#order-information)
+   * [get_order_history()](#get_order_history)
+   * [get_open_orders()](#get_open_orders)
+   * [get_order_status()](#get_order_status)
 
 # Installation
 This part of the documentation covers the installation of **py-crypto**, which can be done using [pip](https://pip.pypa.io/en/stable/installing/#upgrading-pip), as follows:
@@ -59,14 +63,14 @@ You are now connected to an exchange and are ready to interact with it.
 # Account Information
 The **py-crypto** offers several methods to retrieve metadata about your account, all of which can be accessed through your `Client` object. 
 
-## [get_all_balances()](#get_all_balances)
+## get_all_balances()
 The **get_all_balances()** method retrieves your account balance, in terms of quantity and equivalent dollar value, of each currency offered by the exchange. The method takes **no parameters** and can be used as follows:
 
 ### Usage
 ```python
 client.get_all_balances()
 ```
-## [get_balance()](#get_balance)
+## get_balance()
 The **get_balance()** method retrieves the asset balance, in terms of quantity and and equivalent dollar value, of the currency specified by the user as an input parameter.
 
 ### Parameters
@@ -87,7 +91,7 @@ For example, you can retrieve your Bitcoin (BTC) balance as follows:
 client.get_balance("BTC")
 ```
 # Market Information
-## [get_ticker()](#get_current_price)
+## get_ticker()
 The `get_ticker()` method retrieves current price metadata of a specific ticker specified as an input parameter. 
 
 ### Parameters
@@ -105,7 +109,7 @@ For example, you can retrieve the current price metadata of Bitcoin (BTC) with r
 ```python
 client.get_ticker("USDT-BTC")
 ```
-## [get_current_price()](#get_current_price)
+## get_current_price()
 The `get_ticker()` method retrieves current price of a specific ticker, represented as a float data type. 
 ### Parameters
 |Parameter    |Data Type  |Required/Optional|Notes                               |
@@ -123,9 +127,9 @@ For example, you can retrieve the current price metadata of Bitcoin (BTC) with r
 client.get_current_price("USDT-BTC")
 ```
 # Trade Execution
-## [create_market_order()](#create_market_order)
-## [create_limit_order()](#create_limit_order)
-## [cancel_order()](#cancel_order)
+## create_market_order()
+## create_limit_order()
+## cancel_order()
 
 # Order Information
 ## get_order_history()
